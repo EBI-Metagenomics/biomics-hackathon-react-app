@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { useDropzone } from "react-dropzone";
 
 const Dropzone: React.FC<any> = (props) => {
@@ -60,12 +60,14 @@ const Dropzone: React.FC<any> = (props) => {
 };
 
 const FileInputArea: React.FC = () => {
+
+  const [showBlobButton, setShowBlobButton] = useState(false);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     // Now get the form data as you regularly would
     const formData = new FormData(e.currentTarget);
     const files = formData.getAll("my-file");
-
 
     const acceptedFastaExt = [".fasta", ".fa", ".fna"];
     const acceptedGFFExt = [".gff", ".gff3"];
@@ -85,26 +87,43 @@ const FileInputArea: React.FC = () => {
     if (hasValidFasta && hasValidGFF) {
       validationPassed = true;
     }
-    
+
     if (!validationPassed) {
       alert("Please upload at least one FASTA file and one GFF file.");
       return;
-    };
+    }
 
+    // If validation passed, you can proceed with further processing of the files
+    // WASM to create index files and return as 1 blob per generated file
 
+    // placeholder
+    const staticGffBGZUrl = "data/GCF_016906535.1/genomic.gff.bgz";
+    const staticGffTbiUrl = "data/GCF_016906535.1/genomic.gff.bgz.tbi";
+    const staticFastaBGZUrl = "data/GCF_016906535.1/GCF_016906535.1_ASM1690653v1_genomic.fna.bgz";
+    const staticFastafaiUrl = "data/GCF_016906535.1/GCF_016906535.1_ASM1690653v1_genomic.fna.bgz.fai";
+    const staticFastaGziUrl = "data/GCF_016906535.1/GCF_016906535.1_ASM1690653v1_genomic.fna.bgz.gzi";
 
-    // const file = formData.get("my-file");
-
-    // alert(file.name);
+    Promise.all([
+      fetch(staticGffBGZUrl).then(res => res.blob()),
+      fetch(staticGffTbiUrl).then(res => res.blob()),
+      fetch(staticFastaBGZUrl).then(res => res.blob()),
+      fetch(staticFastafaiUrl).then(res => res.blob()),
+      fetch(staticFastaGziUrl).then(res => res.blob())
+    ]).then(() => {
+      setShowBlobButton(true); // Show the button after blobs are ready
+    });
   };
+
+
   return (
-    <form
-      onSubmit={(e) => {
-        handleSubmit(e);
-      }}
-    >
+    <form onSubmit={handleSubmit}>
       <Dropzone name="my-file" required />
       <button type="submit">Submit</button>
+      {showBlobButton && (
+        <button type="button" style={{ marginLeft: 12 }}>
+          Blobs Ready!
+        </button>
+      )}
     </form>
   );
 };
