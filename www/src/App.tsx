@@ -29,7 +29,7 @@ function App() {
           <p className="app-subtitle">
             Advanced genomic visualization and analysis platform
           </p>
-          <span className="app-badge">Powered by JBrowse</span>
+          <span className="app-badge">Powered by MGnify-JBrowse</span>
         </div>
       </header>
 
