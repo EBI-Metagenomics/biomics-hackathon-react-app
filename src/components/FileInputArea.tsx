@@ -59,9 +59,9 @@ const Dropzone: React.FC<any> = (props) => {
   );
 };
 
-const FileInputArea: React.FC = () => {
-
+const FileInputArea: React.FC<{ onBlobsReady?: (urls: any) => void }> = ({ onBlobsReady }) => {
   const [showBlobButton, setShowBlobButton] = useState(false);
+  const [blobUrls, setBlobUrls] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -109,7 +109,15 @@ const FileInputArea: React.FC = () => {
       fetch(staticFastaBGZUrl).then(res => res.blob()),
       fetch(staticFastafaiUrl).then(res => res.blob()),
       fetch(staticFastaGziUrl).then(res => res.blob())
-    ]).then(() => {
+    ]).then(([gffBGZBlob, gffTbiBlob, fastaBGZBlob, fastafaiBlob, fastaGziBlob]) => {
+      const urls = {
+        gffBGZ: URL.createObjectURL(gffBGZBlob),
+        gffTbi: URL.createObjectURL(gffTbiBlob),
+        fastaBGZ: URL.createObjectURL(fastaBGZBlob),
+        fastafai: URL.createObjectURL(fastafaiBlob),
+        fastaGzi: URL.createObjectURL(fastaGziBlob),
+      };
+      setBlobUrls(urls);
       setShowBlobButton(true); // Show the button after blobs are ready
     });
   };
@@ -118,10 +126,14 @@ const FileInputArea: React.FC = () => {
   return (
     <form onSubmit={handleSubmit}>
       <Dropzone name="my-file" required />
-      <button type="submit">Submit</button>
+      <button type="submit">Submit (Prepare Index files)</button>
       {showBlobButton && (
-        <button type="button" style={{ marginLeft: 12 }}>
-          Blobs Ready!
+        <button
+          type="button"
+          style={{ marginLeft: 12 }}
+          onClick={() => onBlobsReady && blobUrls && onBlobsReady(blobUrls)}
+        >
+          JBrowse Genome!
         </button>
       )}
     </form>
