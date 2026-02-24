@@ -1,0 +1,3 @@
+[submodule "rust/mgnify-wasm-preprocess"]
+	path = rust/mgnify-wasm-preprocess
+	url = https://github.com/bacpop/mgnify-wasm-preprocess.git

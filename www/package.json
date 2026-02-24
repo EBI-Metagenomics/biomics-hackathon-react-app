@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "cd ../rust/mgnify-wasm-preprocess && wasm-pack build --target bundler",
+    "prebuild": "cd ../rust/mgnify-wasm-preprocess && wasm-pack build --target bundler",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
@@ -11,6 +13,7 @@
   },
   "dependencies": {
     "mgnify-jbrowse": "^0.1.7",
+    "mgnify-wasm": "file:../rust/mgnify-wasm-preprocess/pkg",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-dropzone": "^15.0.0"
@@ -27,6 +30,8 @@
     "globals": "^16.5.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0",
-    "vite": "^7.3.1"
+    "vite": "^7.3.1",
+    "vite-plugin-top-level-await": "^1.4.4",
+    "vite-plugin-wasm": "^3.4.1"
   }
 }
