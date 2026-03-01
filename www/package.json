@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "mgnify-jbrowse": "^0.1.7",
+    "mgnify-jbrowse": "^0.1.12",
     "mgnify-wasm": "file:../rust/mgnify-wasm-preprocess/pkg",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

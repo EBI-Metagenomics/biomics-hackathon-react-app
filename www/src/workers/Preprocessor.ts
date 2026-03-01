@@ -3,7 +3,7 @@ interface BlobUrls {
   fastafai: string;
   fastaGzi: string;
   gffBGZ: string;
-  gffTbi: string;
+  gffCsi: string;
 }
 
 export class Preprocessor {
@@ -22,7 +22,7 @@ export class Preprocessor {
       fastafai: URL.createObjectURL(indexGen.fasta_fai_blob()),
       fastaGzi: URL.createObjectURL(indexGen.fasta_gzi_blob()),
       gffBGZ:   URL.createObjectURL(indexGen.gff_bgz_blob()),
-      gffTbi:   URL.createObjectURL(indexGen.gff_tbi_blob()),
+      gffCsi:   URL.createObjectURL(indexGen.gff_csi_blob()),
     };
 
     this.worker.postMessage(urls);

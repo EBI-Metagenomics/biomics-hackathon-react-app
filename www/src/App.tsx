@@ -36,7 +36,7 @@ function App() {
             name: 'User Blob Annotations',
             gff: {
               gffUrl: blobUrls.gffBGZ,
-              tbiUrl: blobUrls.gffTbi,
+              csiUrl: blobUrls.gffCsi,
             },
           }}
           ui={{
