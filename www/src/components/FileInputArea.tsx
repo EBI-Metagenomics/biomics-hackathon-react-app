@@ -96,7 +96,18 @@ const FileInputArea: React.FC<{ onBlobsReady?: (urls: any) => void }> = ({ onBlo
     );
 
     worker.onmessage = (evt) => {
-      setBlobUrls(evt.data);
+        const blobs = evt.data;
+        console.log('BLOBS ', blobs);
+        const urls = {
+            fastaBGZ: URL.createObjectURL(blobs.fastaBGZ),
+            fastafai: URL.createObjectURL(blobs.fastafai),
+            fastaGzi: URL.createObjectURL(blobs.fastaGzi),
+            gffBGZ:   URL.createObjectURL(blobs.gffBGZ),
+            gffCsi:   URL.createObjectURL(blobs.gffCsi),
+        };
+
+      // setBlobUrls(evt.data);
+      setBlobUrls(urls);
       setShowBlobButton(true);
       setIsProcessing(false);
       worker.terminate();
