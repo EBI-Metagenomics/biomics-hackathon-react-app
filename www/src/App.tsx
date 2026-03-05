@@ -37,6 +37,7 @@ function App() {
             gff: {
               gffUrl: blobUrls.gffBGZ,
               csiUrl: blobUrls.gffCsi,
+              gffAdapterMode: 'plain', // Use 'plain' mode to avoid HEAD requests on blob URLs
             },
           }}
           ui={{
